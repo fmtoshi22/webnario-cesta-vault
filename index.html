@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Webnário Cesta Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #06080f;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      font-family: 'DM Sans', sans-serif;
+      color: #e8eaf0;
+    }
+
+    .card {
+      background: #0a0d14;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+    }
+
+    .hero {
+      background: #0d1117;
+      padding: 40px 40px 36px;
+      border-bottom: 0.5px solid rgba(239,204,45,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(239,204,45,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand svg { width: 38px; height: 38px; }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #efcc2d;
+      letter-spacing: 0.05em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(239,204,45,0.08);
+      border: 0.5px solid rgba(239,204,45,0.3);
+      color: #efcc2d;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 6px; height: 6px;
+      background: #efcc2d;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    h1 span { color: #efcc2d; }
+
+    .desc {
+      font-size: 14px;
+      color: rgba(232,234,240,0.5);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.03);
+      border: 0.5px solid rgba(239,204,45,0.15);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 13px;
+      color: rgba(232,234,240,0.8);
+    }
+
+    .pill b {
+      font-size: 11px;
+      font-weight: 500;
+      color: #efcc2d;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .body {
+      padding: 32px 40px 40px;
+    }
+
+    .info {
+      font-size: 14px;
+      color: rgba(232,234,240,0.45);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #efcc2d;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #0a0d14;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover { background: #f5d94e; }
+    .btn:active { transform: scale(0.99); }
+
+    @media (max-width: 480px) {
+      .hero, .body { padding-left: 24px; padding-right: 24px; }
+      h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <div class="brand">
+        <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="10,0 50,80 90,0 75,0 50,50 25,0" fill="#efcc2d"/>
+          <polygon points="45,0 50,12 55,0" fill="#0d1117"/>
+          <line x1="50" y1="10" x2="60" y2="75" stroke="#0d1117" stroke-width="4"/>
+        </svg>
+        <span class="brand-name">Cesta Vault</span>
+      </div>
+      <div class="badge"><span class="dot"></span> Evento online · 8 de abril</div>
+      <h1>Webnário<br><span>Cesta Vault</span></h1>
+      <p class="desc">Fique por dentro dos principais acontecimentos do mercado Cripto</p>
+      <div class="meta">
+        <div class="pill"><b>Data:</b> 08/04/2025</div>
+        <div class="pill"><b>Horário:</b> 19h00 (Brasília)</div>
+        <div class="pill"><b>Local:</b> Google Meet</div>
+      </div>
+    </div>
+
+    <div class="body">
+      <p class="info">Garanta sua vaga no evento! Clique no botão abaixo para confirmar sua presença. Você receberá o link do Google Meet no seu e-mail após a confirmação.</p>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdl6yBw5ze6ZbUyV12098QgHNnM0RcuJKKdQRV0J6RiNkQs6w/viewform" target="_blank">
+        Confirmar presença →
+      </a>
+    </div>
+  </div>
+</body>
+</html>
